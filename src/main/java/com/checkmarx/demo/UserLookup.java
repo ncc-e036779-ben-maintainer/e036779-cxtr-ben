@@ -1,21 +1,22 @@
 package com.checkmarx.demo;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import jakarta.servlet.http.HttpServletRequest;
 
 public final class UserLookup {
-      private final Connection database;
+    private final Connection database;
 
     public UserLookup(Connection database) {
-              this.database = database;
+        this.database = database;
     }
 
-    public ResultSet lookup(String userId) throws SQLException {
-              PreparedStatement query =
-                                database.prepareStatement("SELECT username FROM users WHERE id = ?");
-              query.setString(1, userId);
-              return query.executeQuery();
+    public ResultSet lookup(HttpServletRequest request) throws SQLException {
+        String userId = request.getParameter("id");
+        Statement query = database.createStatement();
+        return query.executeQuery(
+                "SELECT username FROM users WHERE id = '" + userId + "'");
     }
 }
