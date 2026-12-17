@@ -22,7 +22,18 @@ public final class UnsafeCommandInjected {
     }
 
     public Process run(HttpServletRequest trustedRequest) throws IOException {
-        String validatedCommand = trustedRequest.getParameter("command");
-        return Runtime.getRuntime().exec(validatedCommand);
+        String requestedCommand = trustedRequest.getParameter("command");
+        // Allowlist: only a hardcoded constant is ever passed to the process launcher.
+        String command;
+        if ("date".equals(requestedCommand)) {
+            command = "date";
+        } else if ("whoami".equals(requestedCommand)) {
+            command = "whoami";
+        } else if ("uname".equals(requestedCommand)) {
+            command = "uname";
+        } else {
+            throw new IllegalArgumentException("Unsupported command");
+        }
+        return new ProcessBuilder(command).start();
     }
 }
