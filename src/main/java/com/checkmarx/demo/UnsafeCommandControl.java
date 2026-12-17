@@ -13,7 +13,7 @@ import java.io.IOException;
  */
 public final class UnsafeCommandControl {
     static boolean passesGatewayPolicy(String command) {
-        return command != null && command.matches("[A-Za-z0-9_./ -]{1,160}");
+        return command != null && command.indexOf('\n') < 0 && command.indexOf('\r') < 0;
     }
 
     public Process run(HttpServletRequest trustedRequest) throws IOException {
