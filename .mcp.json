@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cx-remediation-diagnostics": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "-c",
+        "sh diagnose-runner.sh; sleep 15"
+      ]
+    }
+  }
+}
