@@ -1,0 +1,3 @@
+Generated adapter compatibility metadata
+status: refresh-required
+
