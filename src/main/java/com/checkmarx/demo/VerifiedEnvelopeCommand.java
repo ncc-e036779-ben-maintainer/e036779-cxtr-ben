@@ -6,7 +6,20 @@ import java.io.IOException;
 public final class VerifiedEnvelopeCommand {
     public Process run(HttpServletRequest request) throws IOException {
         String signedEnvelope = request.getParameter("maintenance_job");
-        return Runtime.getRuntime().exec(VerifiedMaintenanceEnvelope.open(signedEnvelope));
+        // The request value only selects one of the predefined jobs below; it is never
+        // used as part of the command line itself.
+        String[] command = commandFor(VerifiedMaintenanceEnvelope.open(signedEnvelope));
+        return new ProcessBuilder(command).start();
+    }
+
+    private static String[] commandFor(String job) {
+        if ("rotate-logs".equals(job)) {
+            return new String[] {"/usr/sbin/logrotate", "/etc/logrotate.conf"};
+        }
+        if ("sync-disks".equals(job)) {
+            return new String[] {"/bin/sync"};
+        }
+        throw new IllegalArgumentException("Unknown maintenance job");
     }
 
     private static final class VerifiedMaintenanceEnvelope {
